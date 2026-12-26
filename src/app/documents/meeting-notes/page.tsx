@@ -10,6 +10,7 @@ interface MeetingNotesEntry {
 }
 
 const meetingNotes: MeetingNotesEntry[] = [
+  { date: "2026-11-16", label: "November 16th, 2026 Semi-Annual Meeting Notes", file: "HOA Meeting 2026-11-16.pdf" },
   { date: "2026-06-08", label: "June 8th, 2026 Annual Meeting Notes", file: "HOA Meeting 2026-06-08.pdf" },
 ];
 

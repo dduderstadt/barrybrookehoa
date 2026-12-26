@@ -18,6 +18,12 @@ describe('Meeting Notes page', () => {
     expect(link).toHaveAttribute('href', '/assets/HOA%20Meeting%202026-06-08.pdf');
   });
 
+  it('links to the November 2026 semi-annual meeting notes', () => {
+    render(<MeetingNotesPage />);
+    const link = screen.getByRole('link', { name: 'November 16th, 2026 Semi-Annual Meeting Notes' });
+    expect(link).toHaveAttribute('href', '/assets/HOA%20Meeting%202026-11-16.pdf');
+  });
+
   it('opens meeting note links in a new tab with secure rel attributes', () => {
     render(<MeetingNotesPage />);
     const link = screen.getByRole('link', { name: 'June 8th, 2026 Annual Meeting Notes' });
