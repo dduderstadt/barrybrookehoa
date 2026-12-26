@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import Home from '@/app/page';
+import { ANNOUNCEMENTS } from '@/lib/constants';
 
 vi.mock('next/image', () => ({
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
@@ -45,5 +46,21 @@ describe('Home page', () => {
     render(<Home />);
     expect(screen.getByRole('link', { name: 'Covenants & Restrictions' })).toHaveAttribute('href', '/documents/candr');
     expect(screen.getByRole('link', { name: 'Meeting Notes' })).toHaveAttribute('href', '/documents/meeting-notes');
+  });
+
+  it('shows announcements between the welcome and board sections', () => {
+    ANNOUNCEMENTS.push({ title: 'Placeholder title', date: '2026-01-31', body: 'Placeholder body.' });
+    try {
+      render(<Home />);
+      const sections = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+      expect(sections.slice(0, 3)).toEqual([
+        'A Welcome to our Community',
+        'Announcements',
+        'Meet our Board of Directors',
+      ]);
+      expect(screen.getByRole('heading', { level: 3, name: 'Placeholder title' })).toBeInTheDocument();
+    } finally {
+      ANNOUNCEMENTS.pop();
+    }
   });
 });
