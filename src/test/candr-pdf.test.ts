@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'fs';
 import path from 'path';
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const PDF_PATH = path.resolve(__dirname, '../../public/assets/2025candr.pdf');
 
