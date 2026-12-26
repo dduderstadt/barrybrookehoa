@@ -28,11 +28,6 @@ section.bg-white {
   --tw-bg-opacity: 1;
 }
 
-/* Hide Search on PDF Viewer */
-[data-testid="search__popover-button"] {
-  display: none !important;
-}
-
 /* Hide Bookmarks on PDF Viewer */
 #rpv-default-layout__sidebar-tab-1 {
   display: none !important;
