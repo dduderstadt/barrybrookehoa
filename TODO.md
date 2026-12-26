@@ -61,16 +61,6 @@ Reduces duplication and establishes patterns that all future features depend on.
 
 ---
 
-### 4.1 Announcements Section
-
-**What:** Add a static announcements array to `src/lib/constants.ts`. Display active announcements on the home page between the welcome card and board of directors sections. Each entry should have a title, body, and date.
-
-**Files:** `src/lib/constants.ts`, `src/app/page.tsx`
-
-**Why:** The board needs a way to surface time-sensitive community updates (e.g. upcoming meetings, maintenance notices) without a full CMS. A static array in constants.ts keeps it simple and editable via a pull request.
-
----
-
 ### 4.2 Contact Form
 
 **What:**

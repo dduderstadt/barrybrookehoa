@@ -1,6 +1,7 @@
 import PageLayout from "@/components/PageLayout";
-import { HOA_PAYMENT_URL } from "@/lib/constants";
+import { ANNOUNCEMENTS, HOA_PAYMENT_URL } from "@/lib/constants";
 import { Card } from "@/components/Card";
+import Announcements from "./Announcements";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouseChimney, faPeopleGroup, faCreditCard, faFolderOpen } from "@fortawesome/free-solid-svg-icons";
 
@@ -12,6 +13,8 @@ export default function Home() {
         <FontAwesomeIcon icon={faHouseChimney} size="3x" className="text-brand" aria-hidden="true" />
       </div>
       <Card heading="Dear Neighbors," description="Welcome to our wonderful community! We are thrilled to have you as part of our homeowner's association. Together, we create a vibrant and friendly neighborhood where everyone can feel at home. We encourage you to get involved in community events, share your ideas, and connect with your neighbors. If you have any questions or need assistance, please don't hesitate to reach out. We look forward to working with you to maintain a welcoming and well-kept community." className="bg-brand" />
+
+      <Announcements announcements={ANNOUNCEMENTS} />
 
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-medium">Meet our Board of Directors</h2>
