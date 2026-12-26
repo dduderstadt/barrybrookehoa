@@ -12,19 +12,19 @@ The site is hosted as a statically-exported or server-rendered Next.js applicati
 
 | Layer | Choice | Version |
 |---|---|---|
-| Framework | Next.js (App Router) | 15.1.7 |
+| Framework | Next.js (App Router) | 16.5 |
 | UI library | React | 19 |
 | Language | TypeScript | 5 |
 | Styling | Tailwind CSS | 3.4.1 |
 | Fonts | next/font/google (Geist) | bundled |
-| PDF viewer | @react-pdf-viewer | 3.12 |
+| PDF viewer | pdfjs-dist (Mozilla PDF.js) with our own toolbar | 6.5 |
 | Icons | @fortawesome/react-fontawesome | (migrate to this from CDN) |
 | Linting | ESLint (next/core-web-vitals + next/typescript) | 9 |
 
 ### Key Decisions
 
 - **App Router only.** Do not add a `pages/` directory. All routes live under `src/app/`.
-- **Server Components by default.** Only add `"use client"` to components that genuinely need browser APIs or React hooks. The Documents page is a justified exception because @react-pdf-viewer requires a browser environment.
+- **Server Components by default.** Only add `"use client"` to components that genuinely need browser APIs or React hooks. The Documents page is a justified exception because PDF.js requires a browser environment.
 - **No state management library.** The site is small and mostly static. Use React `useState`/`useContext` only if clearly needed.
 - **No ORM or database today.** When persistence is needed (payments, auth), evaluate Next.js API routes plus a hosted Postgres (e.g. Neon or Supabase).
 - **Tailwind for all styling.** Do not write new plain CSS. The only allowed exceptions are third-party library overrides in `globals.css` (e.g. hiding PDF viewer UI elements).
@@ -238,7 +238,7 @@ test(card): add rendering tests for italic and heading props
 ## Performance Guidelines
 
 - **No CDN dependencies in `<head>` for production.** Font Awesome CSS loaded from a CDN is a render-blocking resource. Install the `@fortawesome/react-fontawesome` package instead.
-- **No CDN worker URLs.** The PDF.js worker loaded from `unpkg.com` creates an external network dependency. Serve the worker from `/public` or reference the local `node_modules` path.
+- **No CDN worker URLs.** The PDF.js worker is bundled from `node_modules`, and its fonts and decoders are copied to `public/pdfjs` by `scripts/copy-pdfjs-assets.mjs` before each dev start or build. Keep both local.
 - **Images.** Always use `next/image` (`<Image />`). Provide accurate `width` and `height`. Use `priority` on the Navbar logo since it is above the fold.
 - **PDF viewer.** The viewer is already on a separate `"use client"` route. If bundle size grows, add `next/dynamic` with `ssr: false` for the viewer component.
 - **Fonts.** Geist is loaded via `next/font/google` which handles subsetting and self-hosting automatically. Do not add additional `<link>` font tags.
@@ -288,5 +288,5 @@ The root `layout.tsx` exports a base `metadata` object — child pages can exten
 | Adding `noImplicitAny: false` to tsconfig | Remove it; `strict: true` already covers it |
 | Using `<i className="fa-solid ...">` without `aria-hidden` | Add `aria-hidden="true"` to all decorative icons |
 | Loading external scripts/styles from CDN in `<head>` | Install the npm package; serve assets locally |
-| Loading PDF worker from unpkg.com | Copy worker to `public/` and reference `/pdf.worker.js` |
+| Loading the PDF worker from a CDN | Reference it with `new URL("pdfjs-dist/...", import.meta.url)`, as `PdfViewer.tsx` does |
 | Template literals with no interpolation: `` src={`/header.png`} `` | Use a plain string: `src="/header.png"` |

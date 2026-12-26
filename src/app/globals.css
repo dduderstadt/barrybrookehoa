@@ -28,17 +28,7 @@ section.bg-white {
   --tw-bg-opacity: 1;
 }
 
-/* Hide Search on PDF Viewer */
-[data-testid="search__popover-button"] {
-  display: none !important;
-}
-
-/* Hide Bookmarks on PDF Viewer */
-#rpv-default-layout__sidebar-tab-1 {
-  display: none !important;
-}
-
-/* Hide Attachments on PDF Viewer */
-#rpv-default-layout__sidebar-tab-2 {
-  display: none !important;
+/* PDF.js sizes pages without their border; Tailwind's reset would shrink them. */
+.pdfViewer .page {
+  box-sizing: content-box;
 }

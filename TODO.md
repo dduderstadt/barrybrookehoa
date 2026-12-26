@@ -20,16 +20,6 @@ Reduces duplication and establishes patterns that all future features depend on.
 
 ---
 
-### 2.3 Move `canvas` from production to dev dependencies
-
-**What:** Run `npm install -D canvas` (move from `dependencies` to `devDependencies`), or `npm uninstall canvas` if it is not used in any production code path.
-
-**File:** `package.json`
-
-**Why:** `canvas` is a native Node.js addon requiring build tools at install time. If it is only needed in test environments, it should not be a production dependency.
-
----
-
 ## Priority 3 — Testing
 
 ---
