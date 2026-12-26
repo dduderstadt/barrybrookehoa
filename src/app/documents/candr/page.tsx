@@ -19,7 +19,7 @@ export default function Documents() {
         </div>
         <FontAwesomeIcon icon={faFilePdf} size="3x" className="text-brand" aria-hidden="true" />
       </div>
-      <PdfViewer />
+      <PdfViewer url="/assets/2025candr.pdf" fileName="2025candr.pdf" />
     </PageLayout>
   );
 }
